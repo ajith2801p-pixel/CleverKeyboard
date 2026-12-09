@@ -1,0 +1,2078 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.cleverkeyboard.app.keyboard.KeyboardContainerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/keyboard_container_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#000000">
+
+    <!-- PHOTO BACKGROUND (If Photo Theme is active) -->
+    <ImageView
+        android:id="@+id/keyboard_bg_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        android:contentDescription="Keyboard Photo Background" />
+
+    <!-- PHOTO DARK OVERLAY (40% Black overlay default) -->
+    <View
+        android:id="@+id/keyboard_bg_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:alpha="0.40"
+        android:visibility="gone" />
+
+    <!-- MAIN KEYBOARD CONTENT ROOT -->
+    <LinearLayout
+        android:id="@+id/keyboard_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#000000"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+
+        <!-- ========================================================================= -->
+        <!-- ROW 0: AI TOOLBAR (Gboard / Apple Style: 7 Clean, Evenly Spaced Action Icons) -->
+        <!-- 1. NumPad | 2. Translate | 3. AI Assistant | 4. Clip | 5. Emoji | 6. More | 7. Voice -->
+        <!-- ========================================================================= -->
+        <LinearLayout
+            android:id="@+id/ai_toolbar_container"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:layout_marginBottom="2dp">
+
+            <!-- 1. NumPad Toggle (123 Keypad icon) -->
+            <LinearLayout
+                android:id="@+id/btn_numpad_toolbar"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+
+                <ImageView
+                    android:id="@+id/icon_numpad_toolbar"
+                    android:layout_width="21dp"
+                    android:layout_height="21dp"
+                    android:src="@drawable/ic_num_pad"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Number Pad" />
+
+                <TextView
+                    android:id="@+id/text_numpad_toolbar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="123"
+                    android:textSize="9.5sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- 2. Translate -->
+            <LinearLayout
+                android:id="@+id/btn_ai_translate"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+
+                <ImageView
+                    android:id="@+id/icon_ai_translate"
+                    android:layout_width="21dp"
+                    android:layout_height="21dp"
+                    android:src="@drawable/ic_translate"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Translate" />
+
+                <TextView
+                    android:id="@+id/text_ai_translate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Translate"
+                    android:textSize="9.5sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- 3. Sparkle AI icon -> AI Write / Tone -->
+            <LinearLayout
+                android:id="@+id/btn_ai_sparkle"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+
+                <ImageView
+                    android:id="@+id/icon_ai_sparkle"
+                    android:layout_width="21dp"
+                    android:layout_height="21dp"
+                    android:src="@drawable/ic_ai_sparkle"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="AI Write" />
+
+                <TextView
+                    android:id="@+id/text_ai_sparkle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="AI Write"
+                    android:textSize="9.5sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- 4. Clipboard -> Clip -->
+            <LinearLayout
+                android:id="@+id/btn_clipboard"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+
+                <ImageView
+                    android:id="@+id/icon_clipboard"
+                    android:layout_width="21dp"
+                    android:layout_height="21dp"
+                    android:src="@drawable/ic_clipboard"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Clipboard" />
+
+                <TextView
+                    android:id="@+id/text_clipboard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Clipboard"
+                    android:textSize="9.5sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- 5. Emoji icon -->
+            <LinearLayout
+                android:id="@+id/btn_emoji"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+
+                <ImageView
+                    android:id="@+id/icon_emoji"
+                    android:layout_width="21dp"
+                    android:layout_height="21dp"
+                    android:src="@drawable/ic_emoji"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Emoji" />
+
+                <TextView
+                    android:id="@+id/text_emoji"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Emoji"
+                    android:textSize="9.5sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- 6. Three dots (...) -> More -->
+            <LinearLayout
+                android:id="@+id/btn_more_dots"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+
+                <ImageView
+                    android:id="@+id/icon_more_dots"
+                    android:layout_width="21dp"
+                    android:layout_height="21dp"
+                    android:src="@drawable/ic_more_dots"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="More" />
+
+                <TextView
+                    android:id="@+id/text_more_dots"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="More"
+                    android:textSize="9.5sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- 7. Mic icon -> Voice -->
+            <LinearLayout
+                android:id="@+id/btn_mic_toolbar"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+
+                <ImageView
+                    android:id="@+id/icon_mic_toolbar"
+                    android:layout_width="21dp"
+                    android:layout_height="21dp"
+                    android:src="@drawable/ic_mic"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Voice" />
+
+                <TextView
+                    android:id="@+id/text_mic_toolbar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Voice"
+                    android:textSize="9.5sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Secondary Actions (Kept in layout with visibility gone for view binding compatibility) -->
+            <FrameLayout
+                android:id="@+id/btn_ai_prompt"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone">
+                <ImageView android:id="@+id/icon_ai_prompt" android:layout_width="0dp" android:layout_height="0dp" android:src="@drawable/ic_prompt" />
+                <TextView android:id="@+id/text_ai_prompt" android:layout_width="0dp" android:layout_height="0dp" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/btn_ai_chat"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone">
+                <ImageView android:id="@+id/icon_ai_chat" android:layout_width="0dp" android:layout_height="0dp" android:src="@drawable/ic_reply" />
+                <TextView android:id="@+id/text_ai_chat" android:layout_width="0dp" android:layout_height="0dp" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/btn_ai_reply"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone">
+                <ImageView android:id="@+id/icon_ai_reply" android:layout_width="0dp" android:layout_height="0dp" android:src="@drawable/ic_chatgpt" />
+                <TextView android:id="@+id/text_ai_reply" android:layout_width="0dp" android:layout_height="0dp" />
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <!-- LOADING / STATUS OVERLAY (Visible when AI / Voice is processing) -->
+        <LinearLayout
+            android:id="@+id/ai_loading_container"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/key_background"
+            android:visibility="gone"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:layout_marginBottom="3dp">
+
+            <ProgressBar
+                android:id="@+id/ai_progress_bar"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:indeterminate="true" />
+
+            <TextView
+                android:id="@+id/ai_loading_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ai_processing"
+                android:textSize="12sp"
+                android:textColor="#FFFFFF"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+
+        <!-- SUB-PANEL / OPTIONS PANEL (Tone Change / Translate Options) -->
+        <LinearLayout
+            android:id="@+id/sub_options_panel"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:visibility="gone"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:layout_marginBottom="3dp">
+
+            <TextView
+                android:id="@+id/sub_options_mode_label"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:gravity="center"
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp"
+                android:layout_marginEnd="6dp"
+                android:text="AI Write"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#80BFFF"
+                android:background="@drawable/key_background"
+                android:visibility="gone" />
+
+            <HorizontalScrollView
+                android:id="@+id/sub_options_scroll"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/sub_options_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <Button
+                android:id="@+id/btn_close_sub_panel"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:text="✕"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:background="@drawable/key_background"
+                android:layout_marginStart="4dp" />
+        </LinearLayout>
+
+        <!-- AI RESULT PANEL (Shows AI result with Copy and Send buttons) -->
+        <LinearLayout
+            android:id="@+id/ai_result_panel"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:visibility="gone"
+            android:background="@drawable/key_background"
+            android:paddingStart="8dp"
+            android:paddingEnd="6dp"
+            android:layout_marginBottom="3dp">
+
+            <TextView
+                android:id="@+id/ai_result_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Generating..."
+                android:textSize="12sp"
+                android:textColor="#FFFFFF"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:paddingEnd="6dp" />
+
+            <Button
+                android:id="@+id/btn_ai_copy"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:text="Copy"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/key_background"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btn_ai_send"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:text="Apply ✓"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/key_background_accent"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp" />
+        </LinearLayout>
+
+        <!-- ========================================================================= -->
+        <!-- ROW 1: SUGGESTION BAR (GBOARD STYLE: EXACTLY 5 SUGGESTIONS)                -->
+        <!-- Center suggestion (suggestion_3) is bold / best prediction                  -->
+        <!-- Horizontal scrolling prevents clipping on narrow screens                   -->
+        <!-- ========================================================================= -->
+        <HorizontalScrollView
+            android:id="@+id/suggestion_scroll_view"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            android:layout_marginBottom="3dp">
+
+            <LinearLayout
+                android:id="@+id/suggestion_bar_container"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp">
+
+                <!-- RECENT SCREENSHOT CHIP (Shown for 15 seconds when screenshot was taken within 10s) -->
+                <LinearLayout
+                    android:id="@+id/screenshot_chip_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/key_pill_accent"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:layout_marginEnd="6dp"
+                    android:clickable="true"
+                    android:focusable="false" android:focusableInTouchMode="false"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/screenshot_chip_thumbnail"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:scaleType="centerCrop"
+                        android:background="#33FFFFFF"
+                        android:contentDescription="Screenshot Thumbnail" />
+
+                    <TextView
+                        android:id="@+id/screenshot_chip_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Recent screenshot"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/btn_screenshot_chip_close"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginStart="8dp"
+                        android:src="@android:drawable/ic_menu_close_clear_cancel"
+                        android:tint="#DDFFFFFF"
+                        android:clickable="true"
+                        android:contentDescription="Dismiss Screenshot Chip" />
+                </LinearLayout>
+
+                <!-- Suggestion 1 (Leftmost / Original typed text or alternate) -->
+                <TextView
+                    android:id="@+id/suggestion_1"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:text=""
+                    android:textColor="#929AA8"
+                    android:textSize="13sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:clickable="true"
+                    android:focusable="false" android:focusableInTouchMode="false" />
+
+                <!-- Subtle 1dp Vertical Divider 1 -->
+                <View
+                    android:id="@+id/suggestion_divider_1"
+                    android:layout_width="1dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="#343943" />
+
+                <!-- Suggestion 2 (Center / Primary Auto-Correct or Best Prediction) -->
+                <TextView
+                    android:id="@+id/suggestion_2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1.2"
+                    android:gravity="center"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:text=""
+                    android:textColor="#F2F5FA"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:clickable="true"
+                    android:focusable="false" android:focusableInTouchMode="false" />
+
+                <!-- Subtle 1dp Vertical Divider 2 -->
+                <View
+                    android:id="@+id/suggestion_divider_2"
+                    android:layout_width="1dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="#343943" />
+
+                <!-- Suggestion 3 (Rightmost / Alternate Prediction) -->
+                <TextView
+                    android:id="@+id/suggestion_3"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:text=""
+                    android:textColor="#929AA8"
+                    android:textSize="13sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:clickable="true"
+                    android:focusable="false" android:focusableInTouchMode="false" />
+
+                <!-- Hidden Suggestion 4 & 5 (Strictly 3 cases Apple layout standard) -->
+                <TextView
+                    android:id="@+id/suggestion_4"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="0"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/suggestion_5"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="0"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- ========================================================================= -->
+        <!-- ROW 2: NUMBER ROW                                                         -->
+        <!-- 1 2 3 4 5 6 7 8 9 0 - 10 keys, Dark Grey keys, White numbers, rounded corners -->
+        <!-- Long press: 1=! 2=@ 3=# 4=$ 5=% 6=^ 7=& 8=* 9=( 0=)                       -->
+        <!-- Toggleable with "Show Number Row"                                         -->
+        <!-- ========================================================================= -->
+        <LinearLayout
+            android:id="@+id/number_row_container"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp"
+            android:layout_marginBottom="2dp">
+
+            <!-- 1 -->
+            <FrameLayout
+                android:id="@+id/btn_num_1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+                <TextView
+                    android:id="@+id/text_num_1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="1"
+                    android:textSize="18sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="normal" />
+            </FrameLayout>
+
+            <!-- 2 -->
+            <FrameLayout
+                android:id="@+id/btn_num_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+                <TextView
+                    android:id="@+id/text_num_2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="2"
+                    android:textSize="18sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="normal" />
+            </FrameLayout>
+
+            <!-- 3 -->
+            <FrameLayout
+                android:id="@+id/btn_num_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+                <TextView
+                    android:id="@+id/text_num_3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="3"
+                    android:textSize="18sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="normal" />
+            </FrameLayout>
+
+            <!-- 4 -->
+            <FrameLayout
+                android:id="@+id/btn_num_4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+                <TextView
+                    android:id="@+id/text_num_4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="4"
+                    android:textSize="18sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="normal" />
+            </FrameLayout>
+
+            <!-- 5 -->
+            <FrameLayout
+                android:id="@+id/btn_num_5"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+                <TextView
+                    android:id="@+id/text_num_5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="5"
+                    android:textSize="18sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="normal" />
+            </FrameLayout>
+
+            <!-- 6 -->
+            <FrameLayout
+                android:id="@+id/btn_num_6"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+                <TextView
+                    android:id="@+id/text_num_6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="6"
+                    android:textSize="18sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="normal" />
+            </FrameLayout>
+
+            <!-- 7 -->
+            <FrameLayout
+                android:id="@+id/btn_num_7"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+                <TextView
+                    android:id="@+id/text_num_7"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="7"
+                    android:textSize="18sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="normal" />
+            </FrameLayout>
+
+            <!-- 8 -->
+            <FrameLayout
+                android:id="@+id/btn_num_8"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+                <TextView
+                    android:id="@+id/text_num_8"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="8"
+                    android:textSize="18sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="normal" />
+            </FrameLayout>
+
+            <!-- 9 -->
+            <FrameLayout
+                android:id="@+id/btn_num_9"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+                <TextView
+                    android:id="@+id/text_num_9"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="9"
+                    android:textSize="18sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="normal" />
+            </FrameLayout>
+
+            <!-- 0 -->
+            <FrameLayout
+                android:id="@+id/btn_num_0"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="1.5dp"
+                android:layout_marginEnd="1.5dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false">
+                <TextView
+                    android:id="@+id/text_num_0"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="0"
+                    android:textSize="18sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="normal" />
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <!-- ========================================================================= -->
+        <!-- EMOJI KEYBOARD CONTAINER (Pure Emojis, Search, Categories, Scrollable)     -->
+        <!-- Placed above CustomKeyboardView so during search both can be visible       -->
+        <!-- ========================================================================= -->
+        <LinearLayout
+            android:id="@+id/emoji_container"
+            android:layout_width="match_parent"
+            android:layout_height="310dp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:background="#121212">
+
+            <!-- Search Bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="#1E1E20"
+                android:layout_margin="3dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_search"
+                    android:tint="#88FFFFFF" />
+
+                <EditText
+                    android:id="@+id/emoji_search_input"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Search emoji..."
+                    android:textColorHint="#88FFFFFF"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:singleLine="true"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:cursorVisible="true"
+                    android:inputType="textNoSuggestions" />
+
+                <ImageView
+                    android:id="@+id/btn_emoji_clear_search"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@android:drawable/ic_menu_close_clear_cancel"
+                    android:tint="#CCCCCC"
+                    android:padding="2dp"
+                    android:clickable="true"
+                    android:focusable="false" android:focusableInTouchMode="false"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Categories Row -->
+            <HorizontalScrollView
+                android:id="@+id/emoji_categories_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:id="@+id/emoji_categories_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp" />
+            </HorizontalScrollView>
+
+            <!-- Scrollable Emoji Grid -->
+            <ScrollView
+                android:id="@+id/emoji_scroll_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="2dp">
+                <GridLayout
+                    android:id="@+id/emoji_grid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="8"
+                    android:alignmentMode="alignMargins" />
+            </ScrollView>
+
+            <!-- Bottom Control Bar: [ABC] [Space] [Backspace] -->
+            <LinearLayout
+                android:id="@+id/emoji_bottom_bar"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="#18181A"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp">
+
+                <FrameLayout
+                    android:id="@+id/btn_emoji_back_abc"
+                    android:layout_width="44dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/key_background"
+                    android:clickable="true"
+                    android:focusable="false">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_keyboard"
+                        android:tint="#F2F5FA"
+                        android:contentDescription="Return to Keyboard" />
+                </FrameLayout>
+
+                <Button
+                    android:id="@+id/btn_emoji_to_gif"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:text="GIF"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/key_background"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:layout_marginStart="4dp" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <Button
+                    android:id="@+id/btn_emoji_space"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:text="Space"
+                    android:textSize="12sp"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/key_background"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <FrameLayout
+                    android:id="@+id/btn_emoji_backspace"
+                    android:layout_width="48dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/key_background"
+                    android:clickable="true"
+                    android:focusable="false" android:focusableInTouchMode="false">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_backspace" />
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ========================================================================= -->
+        <!-- GIF KEYBOARD CONTAINER (Gboard GIF Search & Catalog)                      -->
+        <!-- ========================================================================= -->
+        <LinearLayout
+            android:id="@+id/gif_container"
+            android:layout_width="match_parent"
+            android:layout_height="265dp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:background="#121214">
+
+            <!-- Search Bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="#1E1E22"
+                android:layout_margin="4dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_search"
+                    android:tint="#88FFFFFF" />
+
+                <EditText
+                    android:id="@+id/gif_search_input"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Search GIFs..."
+                    android:textColorHint="#88FFFFFF"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:singleLine="true"
+                    android:inputType="textNoSuggestions" />
+
+                <ImageView
+                    android:id="@+id/btn_gif_clear_search"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@android:drawable/ic_menu_close_clear_cancel"
+                    android:tint="#CCCCCC"
+                    android:padding="2dp"
+                    android:clickable="true"
+                    android:focusable="false" android:focusableInTouchMode="false"
+                    android:visibility="gone" />
+
+                <FrameLayout
+                    android:id="@+id/btn_gif_back_abc"
+                    android:layout_width="38dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/key_background"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:layout_marginStart="4dp">
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_keyboard"
+                        android:tint="#F2F5FA"
+                        android:contentDescription="Return to Keyboard" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- Categories Horizontal Scroll -->
+            <HorizontalScrollView
+                android:id="@+id/gif_categories_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:id="@+id/gif_categories_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp" />
+            </HorizontalScrollView>
+
+            <!-- Scrollable GIF Grid -->
+            <ScrollView
+                android:id="@+id/gif_scroll_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="3dp">
+                <LinearLayout
+                    android:id="@+id/gif_grid_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- Row 3: QWERTY Row (Auto Capital starts with Q W E R T Y U I O P)           -->
+        <!-- Row 4: ASDF Row                                                           -->
+        <!-- Row 5: ZXCV Row [Shift ^] Z X C V B N M [Backspace X]                      -->
+        <!-- Row 6: Bottom Row [?123] [,] [Globe] [SPACE] [.] [Search Blue Button]     -->
+        <!-- ========================================================================= -->
+        <com.cleverkeyboard.app.keyboard.CustomKeyboardView
+            android:id="@+id/keyboard_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:keyBackground="@drawable/key_background"
+            android:keyTextColor="#FFFFFF"
+            android:labelTextSize="18sp"
+            android:keyTextSize="20sp"
+            android:shadowColor="#00000000"
+            android:shadowRadius="0" />
+
+        <!-- ========================================================================= -->
+        <!-- NUM KEYPAD CONTAINER (Exact match to reference photo & dark style)        -->
+        <!-- ========================================================================= -->
+        <LinearLayout
+            android:id="@+id/num_pad_container"
+            android:layout_width="match_parent"
+            android:layout_height="265dp"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="4dp">
+
+            <!-- LEFT COLUMN: 4 Math Operators (+ - * /) + ABC Pill -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <!-- 4 Operators stacked in upper 3/4 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="3"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/num_key_plus"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="+"
+                        android:textSize="24sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/num_key_minus"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="-"
+                        android:textSize="24sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/num_key_mul"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="*"
+                        android:textSize="24sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/num_key_div"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="/"
+                        android:textSize="22sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+                </LinearLayout>
+
+                <!-- ABC Pill Button in bottom 1/4 -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/num_key_abc"
+                        android:layout_width="match_parent"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="3dp"
+                        android:layout_marginEnd="3dp"
+                        android:gravity="center"
+                        android:background="@drawable/key_pill_background"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="ABC"
+                        android:textSize="13sp"
+                        android:textColor="#FFFFFF"
+                        android:fontFamily="sans-serif-medium"
+                        android:textStyle="bold" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- LEFT VERTICAL DIVIDER -->
+            <View
+                android:id="@+id/num_pad_v_divider_left"
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:background="#20FFFFFF" />
+
+            <!-- CENTER COLUMN: Numbers 1-9 & Bottom Row (, !?# 0 = .) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="4"
+                android:orientation="vertical">
+
+                <!-- ROW 1: [1] [2] [3] -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/num_key_1"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="1"
+                        android:textSize="26sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/num_key_2"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="2"
+                        android:textSize="26sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/num_key_3"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="3"
+                        android:textSize="26sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+                </LinearLayout>
+
+                <!-- ROW 2: [4] [5] [6] -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/num_key_4"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="4"
+                        android:textSize="26sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/num_key_5"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="5"
+                        android:textSize="26sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/num_key_6"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="6"
+                        android:textSize="26sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+                </LinearLayout>
+
+                <!-- ROW 3: [7] [8] [9] -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/num_key_7"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="7"
+                        android:textSize="26sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/num_key_8"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="8"
+                        android:textSize="26sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/num_key_9"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="9"
+                        android:textSize="26sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+                </LinearLayout>
+
+                <!-- ROW 4: [,] [!?#] [0] [=] [.] (0 is exactly centered under 2, 5, 8) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <!-- Comma -->
+                    <TextView
+                        android:id="@+id/num_key_comma"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.65"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text=","
+                        android:textSize="24sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+
+                    <!-- !?# Symbols -->
+                    <TextView
+                        android:id="@+id/num_key_sym"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.75"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="!?#"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="#FFFFFF" />
+
+                    <!-- 0 (Centered directly under 2, 5, 8) -->
+                    <TextView
+                        android:id="@+id/num_key_0"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.2"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="0"
+                        android:textSize="26sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+
+                    <!-- = -->
+                    <TextView
+                        android:id="@+id/num_key_equal"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.75"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="="
+                        android:textSize="24sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+
+                    <!-- . -->
+                    <TextView
+                        android:id="@+id/num_key_dot"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.65"
+                        android:gravity="center"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false"
+                        android:text="."
+                        android:textSize="26sp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="#FFFFFF" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- RIGHT VERTICAL DIVIDER -->
+            <View
+                android:id="@+id/num_pad_v_divider_right"
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:background="#20FFFFFF" />
+
+            <!-- RIGHT COLUMN: % | Space | Backspace | Enter Blue Pill -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <!-- Row 1: % -->
+                <TextView
+                    android:id="@+id/num_key_percent"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="false" android:focusableInTouchMode="false"
+                    android:text="%"
+                    android:textSize="22sp"
+                    android:fontFamily="sans-serif"
+                    android:textColor="#FFFFFF" />
+
+                <!-- Row 2: Space (Open-box space symbol matching reference) -->
+                <FrameLayout
+                    android:id="@+id/num_key_space"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="false" android:focusableInTouchMode="false">
+
+                    <ImageView
+                        android:id="@+id/num_icon_space"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_numpad_space" />
+                </FrameLayout>
+
+                <!-- Row 3: Backspace -->
+                <FrameLayout
+                    android:id="@+id/num_key_backspace"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="false" android:focusableInTouchMode="false">
+
+                    <ImageView
+                        android:id="@+id/num_icon_backspace"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_backspace" />
+                </FrameLayout>
+
+                <!-- Row 4: Enter Accent Pill Button -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1">
+
+                    <FrameLayout
+                        android:id="@+id/num_key_enter"
+                        android:layout_width="match_parent"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="3dp"
+                        android:layout_marginEnd="3dp"
+                        android:background="@drawable/key_pill_accent"
+                        android:clickable="true"
+                        android:focusable="false" android:focusableInTouchMode="false">
+
+                        <ImageView
+                            android:id="@+id/num_icon_enter"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_enter" />
+                    </FrameLayout>
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+
+
+        <!-- ========================================================================= -->
+        <!-- CLIPBOARD CONTAINER                                                       -->
+        <!-- ========================================================================= -->
+        <LinearLayout
+            android:id="@+id/clipboard_container"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:background="#121214"
+            android:padding="3dp">
+
+            <!-- Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="📋 Smart Clipboard"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold"
+                    android:textColor="#F2F5FA" />
+
+                <!-- Manual Gallery Picker Button -->
+                <Button
+                    android:id="@+id/btn_clipboard_pick_gallery"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:text="🖼️ Gallery"
+                    android:textSize="11sp"
+                    android:textColor="#80BFFF"
+                    android:background="@drawable/key_background"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:layout_marginEnd="6dp" />
+
+                <Button
+                    android:id="@+id/btn_clipboard_clear_all"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:text="Clear"
+                    android:textSize="11sp"
+                    android:textColor="#FF6B6B"
+                    android:background="@drawable/key_background"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:layout_marginEnd="6dp" />
+
+                <FrameLayout
+                    android:id="@+id/btn_clipboard_close"
+                    android:layout_width="38dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/key_background"
+                    android:clickable="true"
+                    android:focusable="false">
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_keyboard"
+                        android:tint="#F2F5FA"
+                        android:contentDescription="Return to Keyboard" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- Empty State -->
+            <LinearLayout
+                android:id="@+id/clipboard_empty_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:src="@drawable/ic_clipboard"
+                    android:tint="#55FFFFFF" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Copied items appear here"
+                    android:textSize="14sp"
+                    android:textColor="#AAAAAA"
+                    android:layout_marginTop="6dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tap any clip to paste directly into your message"
+                    android:textSize="11sp"
+                    android:textColor="#666666"
+                    android:layout_marginTop="3dp" />
+            </LinearLayout>
+
+            <!-- Scrollable Clips List -->
+            <ScrollView
+                android:id="@+id/clipboard_scroll_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+                <LinearLayout
+                    android:id="@+id/clipboard_items_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="2dp" />
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- ========================================================================= -->
+        <!-- TRANSLATE CONTAINER (Dedicated Obsidian Dark Translation Extension)       -->
+        <!-- ========================================================================= -->
+        <LinearLayout
+            android:id="@+id/translate_container"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:background="#17191F"
+            android:padding="6dp">
+
+            <!-- Top Header & Language Bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp">
+
+                <!-- Return to Keyboard Button -->
+                <FrameLayout
+                    android:id="@+id/btn_translate_back_keyboard"
+                    android:layout_width="38dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/key_background"
+                    android:clickable="true"
+                    android:focusable="false">
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_keyboard"
+                        android:tint="#F2F5FA"
+                        android:contentDescription="Return to Keyboard" />
+                </FrameLayout>
+
+                <Space
+                    android:layout_width="8dp"
+                    android:layout_height="1dp" />
+
+                <!-- Source Language Pill -->
+                <TextView
+                    android:id="@+id/btn_translate_source_lang"
+                    android:layout_width="0dp"
+                    android:layout_height="32dp"
+                    android:layout_weight="1"
+                    android:text="English"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#F2F5FA"
+                    android:gravity="center"
+                    android:background="@drawable/key_background"
+                    android:clickable="true"
+                    android:focusable="false" />
+
+                <!-- Swap Button -->
+                <FrameLayout
+                    android:id="@+id/btn_translate_swap_lang"
+                    android:layout_width="36dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/key_background"
+                    android:clickable="true"
+                    android:focusable="false">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="⇄"
+                        android:textSize="16sp"
+                        android:textColor="#80BFFF" />
+                </FrameLayout>
+
+                <!-- Target Language Pill -->
+                <TextView
+                    android:id="@+id/btn_translate_target_lang"
+                    android:layout_width="0dp"
+                    android:layout_height="32dp"
+                    android:layout_weight="1"
+                    android:text="Tamil"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#80BFFF"
+                    android:gravity="center"
+                    android:background="@drawable/key_background"
+                    android:clickable="true"
+                    android:focusable="false" />
+            </LinearLayout>
+
+            <!-- Popular / Recent Target Language Quick Chips -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
+                android:scrollbars="none"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="4dp">
+                <LinearLayout
+                    android:id="@+id/translate_quick_chips_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical" />
+            </HorizontalScrollView>
+
+            <!-- Source Input / Target Result Cards (Scrollable) -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fillViewport="true">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Source Text Card -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/key_background"
+                        android:orientation="vertical"
+                        android:padding="8dp"
+                        android:layout_marginBottom="6dp">
+                        <TextView
+                            android:id="@+id/text_translate_source"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Type or paste text to translate..."
+                            android:textColor="#929AA8"
+                            android:textSize="12sp"
+                            android:maxLines="3"
+                            android:ellipsize="end" />
+                    </LinearLayout>
+
+                    <!-- Translation Result Card -->
+                    <LinearLayout
+                        android:id="@+id/card_translate_result"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/key_background"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+
+                        <TextView
+                            android:id="@+id/text_translate_result"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Translation will appear here"
+                            android:textColor="#F2F5FA"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="8dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="32dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <Button
+                                android:id="@+id/btn_translate_copy"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:text="Copy"
+                                android:textSize="11sp"
+                                android:textColor="#F2F5FA"
+                                android:background="@drawable/key_background"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp" />
+
+                            <Space
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
+
+                            <Button
+                                android:id="@+id/btn_translate_insert"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:text="Insert ↵"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:textColor="#17191F"
+                                android:background="@drawable/key_background_accent"
+                                android:paddingStart="14dp"
+                                android:paddingEnd="14dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- ========================================================================= -->
+        <!-- MORE MENU CONTAINER (Gboard Card Grid matching Screenshot 2)              -->
+        <!-- ========================================================================= -->
+        <LinearLayout
+            android:id="@+id/more_menu_container"
+            android:layout_width="match_parent"
+            android:layout_height="265dp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:background="#17191F"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp">
+
+            <!-- Luxury Header Bar with Return to Keyboard Icon & Title -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp">
+
+                <!-- Standardized Return to Keyboard Button (ic_keyboard) -->
+                <FrameLayout
+                    android:id="@+id/btn_more_menu_close"
+                    android:layout_width="38dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/key_pill_background"
+                    android:clickable="true"
+                    android:focusable="false" android:focusableInTouchMode="false">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_keyboard"
+                        android:tint="#80BFFF"
+                        android:contentDescription="Return to Keyboard" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:text="Tools &amp; Extensions"
+                    android:textColor="#F2F5FA"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <FrameLayout
+                    android:id="@+id/btn_more_menu_settings"
+                    android:layout_width="38dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/key_pill_background"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false">
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_settings"
+                        android:contentDescription="Settings" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- Subtle Obsidian Header Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#343943"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="6dp" />
+
+            <!-- 2-Column Vertical Scrollable Grid of Luxury Cards -->
+            <ScrollView
+                android:id="@+id/more_grid_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:paddingTop="2dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/more_grid_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+
+            <!-- Subpanel for Cursor or Language or Themes options -->
+            <LinearLayout
+                android:id="@+id/more_subpanel_container"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:visibility="gone"
+                android:background="#20242D"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- ========================================================================= -->
+        <!-- BOTTOM DISMISS BAR (Visible ONLY on devices without default system dismiss) -->
+        <!-- Placed at the bottom-left, matching the system navigation down arrow ⌄     -->
+        <!-- ========================================================================= -->
+        <LinearLayout
+            android:id="@+id/keyboard_bottom_dismiss_bar"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:visibility="gone">
+
+            <!-- Dismiss / Hide Keyboard Button (⌄) at bottom-left -->
+            <FrameLayout
+                android:id="@+id/btn_keyboard_dismiss"
+                android:layout_width="48dp"
+                android:layout_height="32dp"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false"
+                android:contentDescription="Dismiss Keyboard">
+
+                <ImageView
+                    android:id="@+id/icon_keyboard_dismiss"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_keyboard_hide"
+                    android:tint="#CCCCCC" />
+            </FrameLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <!-- Quick Switch Keyboard button on bottom-right -->
+            <FrameLayout
+                android:id="@+id/btn_bottom_switch_kb"
+                android:layout_width="48dp"
+                android:layout_height="32dp"
+                android:clickable="true"
+                android:focusable="false" android:focusableInTouchMode="false"
+                android:contentDescription="Switch Keyboard">
+
+                <ImageView
+                    android:id="@+id/icon_bottom_switch_kb"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_globe"
+                    android:tint="#777777" />
+            </FrameLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- APPLE-STYLE MAGNIFIED KEY PRESS POPUP PREVIEW -->
+    <TextView
+        android:id="@+id/key_preview_bubble"
+        android:layout_width="56dp"
+        android:layout_height="64dp"
+        android:gravity="top|center_horizontal"
+        android:paddingTop="6dp"
+        android:textColor="#F2F5FA"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:background="@drawable/key_preview_apple_bg"
+        android:visibility="gone"
+        android:elevation="28dp" />
+
+</com.cleverkeyboard.app.keyboard.KeyboardContainerLayout>

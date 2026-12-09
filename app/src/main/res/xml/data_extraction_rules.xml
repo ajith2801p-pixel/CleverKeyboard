@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="clever_keyboard_database" />
+        <include domain="sharedpref" path="clever_personal_dict_prefs.xml" />
+        <include domain="sharedpref" path="clever_keyboard_prefs.xml" />
+        <include domain="sharedpref" path="clever_keyboard_theme_prefs.xml" />
+        <include domain="sharedpref" path="clever_intell_prefs.xml" />
+        <include domain="sharedpref" path="clever_autocorrect_prefs.xml" />
+        <exclude domain="sharedpref" path="clever_keyboard_secure_prefs.xml" />
+        <exclude domain="sharedpref" path="clever_keyboard_fallback_prefs.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="clever_keyboard_database" />
+        <include domain="sharedpref" path="clever_personal_dict_prefs.xml" />
+        <include domain="sharedpref" path="clever_keyboard_prefs.xml" />
+        <include domain="sharedpref" path="clever_keyboard_theme_prefs.xml" />
+        <include domain="sharedpref" path="clever_intell_prefs.xml" />
+        <include domain="sharedpref" path="clever_autocorrect_prefs.xml" />
+        <exclude domain="sharedpref" path="clever_keyboard_secure_prefs.xml" />
+    </device-transfer>
+</data-extraction-rules>
